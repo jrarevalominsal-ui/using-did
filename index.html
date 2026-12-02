@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNIT 14 — Simple Past Statements &amp; Yes/No Questions</title>
+  <style>
+    :root {
+      --bg: #f3f6f8;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f4c81;
+      --primary-hover: #0c3b66;
+      --accent: #b91c1c;
+      --accent-soft: #fef2f2;
+      --gold: #b45309;
+      --gold-soft: #fffbeb;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --border: #dbe3ec;
+      --shadow: 0 10px 28px rgba(15, 76, 129, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #e2ecf5 0%, var(--bg) 280px);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f4c81 0%, #1e3a5f 65%, #334155 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 3.2vw, 2.15rem);
+      line-height: 1.2;
+    }
+
+    .hero p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.98rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.22rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card h3 {
+      margin: 18px 0 8px;
+      font-size: 1.04rem;
+      color: var(--primary);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    textarea.reply-box {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    #studentName,
+    #studentSection,
+    textarea.reply-box {
+      width: 100%;
+    }
+
+    input[type="text"]:focus,
+    textarea.reply-box:focus {
+      outline: 2px solid rgba(15, 76, 129, 0.25);
+      border-color: var(--primary);
+    }
+
+    .rule-callout {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 10px 0 14px;
+      font-size: 0.92rem;
+    }
+
+    .rule-callout ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .rule-callout li {
+      margin-bottom: 4px;
+    }
+
+    .email-paper {
+      background: #fcfdff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 10px;
+      font-size: 0.97rem;
+    }
+
+    .fill-group {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 3px;
+      margin: 0 2px;
+      vertical-align: baseline;
+    }
+
+    .fixed-part {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .inline-input {
+      display: inline-block;
+      padding: 2px 6px;
+      border: none;
+      border-bottom: 2px solid #64748b;
+      border-radius: 4px 4px 0 0;
+      font-size: 0.94rem;
+      font-family: inherit;
+      background: #f1f5f9;
+      text-align: center;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .w-tiny { width: 42px; }
+    .w-xs { width: 64px; }
+    .w-sm { width: 84px; }
+    .w-md { width: 106px; }
+
+    .inline-input:focus {
+      background: #e0f2fe;
+      border-bottom-color: var(--primary);
+      outline: none;
+    }
+
+    .inline-input.ok {
+      border-bottom-color: var(--success);
+      background: var(--success-soft);
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .inline-input.err {
+      border-bottom-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .hint-tag {
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-style: italic;
+    }
+
+    .conv-line {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .challenge-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .pill-green {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #bbf7d0;
+    }
+
+    .pill-amber {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid #fde68a;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.08s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.99);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: #eff6ff;
+    }
+
+    .scores-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .score-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .score-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.15;
+    }
+
+    .score-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .feedback-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      font-size: 0.92rem;
+    }
+
+    .feedback-list li {
+      margin-bottom: 6px;
+    }
+
+    .receipt-box {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      white-space: pre-wrap;
+      margin-top: 10px;
+    }
+
+    .alert-warn {
+      background: var(--gold-soft);
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-top: 10px;
+    }
+
+    .alert-ok {
+      background: var(--success-soft);
+      border: 1px solid #86efac;
+      color: #14532d;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-top: 10px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-badge">UNIT 14 • GRAMMAR PLUS</div>
+      <h1>Simple Past Statements &amp; Simple Past Yes/No Questions</h1>
+      <p>
+        Complete Maya's email and the vacation conversation by typing the exact missing parts, then write your reply to Maya.
+      </p>
+    </header>
+
+    <section class="card">
+      <h2>1. Student Information</h2>
+      <div class="grid-2">
+        <div>
+          <label for="studentName">Full Name (Nombre completo) *</label>
+          <input type="text" id="studentName" placeholder="e.g., Carlos Mendoza" />
+        </div>
+        <div>
+          <label for="studentSection">Section / Group (Sección o grupo) *</label>
+          <input type="text" id="studentSection" placeholder="e.g., Basic English - Unit 14" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="writingCard">
+      <div class="challenge-header">
+        <h2>2. Unit 14 Grammar Plus Exercises</h2>
+        <span class="pill pill-amber" id="replyWordBadge">0 / 25 words min</span>
+      </div>
+
+      <h3>1 Simple past statements: regular verbs and irregular verbs</h3>
+      <div class="rule-callout">
+        <ul>
+          <li>Use simple past verbs to talk about the past. Regular verbs end in <em>-ed</em>: <strong>I watched</strong> TV last night. For verbs ending in <em>-e</em>, add <em>-d</em>: <strong>live &rarr; lived</strong>. For verbs ending in vowel + consonant, double the consonant and add <em>-ed</em>: <strong>stop &rarr; stopped</strong>.</li>
+          <li>Use <strong>didn't + base form</strong> in negative statements. The form doesn't change: <strong>He didn't shop</strong> for groceries yesterday. (<em>Not:</em> He didn't shopped for groceries yesterday.)</li>
+        </ul>
+      </div>
+
+      <p class="muted">
+        Maya wrote an email to a friend. Complete the sentences with the simple past form of the verbs in parentheses. Type only what is missing in each space.
+      </p>
+
+      <div class="email-paper">
+        <p style="margin-top:0;">Hi,</p>
+        <p>
+          I <strong>didn't do</strong> <span class="hint-tag">(not do)</span> anything special this weekend, but I
+          <span class="fill-group">
+            <input type="text" class="inline-input w-xs" data-q="m1" aria-label="m1" />
+            <span class="hint-tag">(have)</span>
+          </span>
+          a lot of fun. I
+          <span class="fill-group">
+            <span class="fixed-part">didn't</span>
+            <input type="text" class="inline-input w-xs" data-q="m2" aria-label="m2" />
+            <span class="hint-tag">(not go)</span>
+          </span>
+          out on Friday night. I
+          <span class="fill-group">
+            <span class="fixed-part">stay</span><input type="text" class="inline-input w-tiny" data-q="m3" aria-label="m3" />
+            <span class="hint-tag">(stay)</span>
+          </span>
+          home. I
+          <span class="fill-group">
+            <span class="fixed-part">clean</span><input type="text" class="inline-input w-tiny" data-q="m4" aria-label="m4" />
+            <span class="hint-tag">(clean)</span>
+          </span>
+          my room and
+          <span class="fill-group">
+            <input type="text" class="inline-input w-xs" data-q="m5" aria-label="m5" />
+            <span class="hint-tag">(do)</span>
+          </span>
+          the laundry. I
+          <span class="fill-group">
+            <span class="fixed-part">help</span><input type="text" class="inline-input w-tiny" data-q="m6" aria-label="m6" />
+            <span class="hint-tag">(help)</span>
+          </span>
+          my sister with her homework, and then we
+          <span class="fill-group">
+            <span class="fixed-part">watch</span><input type="text" class="inline-input w-tiny" data-q="m7" aria-label="m7" />
+            <span class="hint-tag">(watch)</span>
+          </span>
+          our favorite series. On Saturday, my friend Lori
+          <span class="fill-group">
+            <input type="text" class="inline-input w-xs" data-q="m8" aria-label="m8" />
+            <span class="hint-tag">(come)</span>
+          </span>
+          over. She
+          <span class="fill-group">
+            <span class="fixed-part">need</span><input type="text" class="inline-input w-tiny" data-q="m9" aria-label="m9" />
+            <span class="hint-tag">(need)</span>
+          </span>
+          some new shoes, so we
+          <span class="fill-group">
+            <input type="text" class="inline-input w-xs" data-q="m10" aria-label="m10" />
+            <span class="hint-tag">(take)</span>
+          </span>
+          the bus downtown to Todd's Shoe Store. We
+          <span class="fill-group">
+            <span class="fixed-part">shopp</span><input type="text" class="inline-input w-tiny" data-q="m11" aria-label="m11" />
+            <span class="hint-tag">(shop)</span>
+          </span>
+          for a long time, but Lori
+          <span class="fill-group">
+            <span class="fixed-part">didn't</span>
+            <input type="text" class="inline-input w-xs" data-q="m12" aria-label="m12" />
+            <span class="hint-tag">(not like)</span>
+          </span>
+          any of the shoes at Todd's. She
+          <span class="fill-group">
+            <input type="text" class="inline-input w-sm" data-q="m13" aria-label="m13" />
+            <span class="hint-tag">(buy)</span>
+          </span>
+          some purple socks, but she
+          <span class="fill-group">
+            <span class="fixed-part">didn't</span>
+            <input type="text" class="inline-input w-xs" data-q="m14" aria-label="m14" />
+            <span class="hint-tag">(not buy)</span>
+          </span>
+          any shoes. On our way back to my house, we
+          <span class="fill-group">
+            <span class="fixed-part">stopp</span><input type="text" class="inline-input w-tiny" data-q="m15" aria-label="m15" />
+            <span class="hint-tag">(stop)</span>
+          </span>
+          at the gym and
+          <span class="fill-group">
+            <span class="fixed-part">exercise</span><input type="text" class="inline-input w-tiny" data-q="m16" aria-label="m16" />
+            <span class="hint-tag">(exercise)</span>
+          </span>. We
+          <span class="fill-group">
+            <span class="fixed-part">didn't</span>
+            <input type="text" class="inline-input w-md" data-q="m17" aria-label="m17" />
+            <span class="hint-tag">(not exercise)</span>
+          </span>
+          very hard. I
+          <span class="fill-group">
+            <span class="fixed-part">invite</span><input type="text" class="inline-input w-tiny" data-q="m18" aria-label="m18" />
+            <span class="hint-tag">(invite)</span>
+          </span>
+          Lori for dinner, and my dad
+          <span class="fill-group">
+            <span class="fixed-part">cook</span><input type="text" class="inline-input w-tiny" data-q="m19" aria-label="m19" />
+            <span class="hint-tag">(cook)</span>
+          </span>
+          hamburgers in the yard. After dinner, Lori and I
+          <span class="fill-group">
+            <span class="fixed-part">talk</span><input type="text" class="inline-input w-tiny" data-q="m20" aria-label="m20" />
+            <span class="hint-tag">(talk)</span>
+          </span>
+          and
+          <span class="fill-group">
+            <span class="fixed-part">play</span><input type="text" class="inline-input w-tiny" data-q="m21" aria-label="m21" />
+            <span class="hint-tag">(play)</span>
+          </span>
+          video games. She
+          <span class="fill-group">
+            <span class="fixed-part">didn't</span>
+            <input type="text" class="inline-input w-xs" data-q="m22" aria-label="m22" />
+            <span class="hint-tag">(not stay)</span>
+          </span>
+          very late — my mother
+          <span class="fill-group">
+            <input type="text" class="inline-input w-xs" data-q="m23" aria-label="m23" />
+            <span class="hint-tag">(drive)</span>
+          </span>
+          her home at around ten. On Sunday, my whole family
+          <span class="fill-group">
+            <span class="fixed-part">visit</span><input type="text" class="inline-input w-tiny" data-q="m24" aria-label="m24" />
+            <span class="hint-tag">(visit)</span>
+          </span>
+          my mother's best friend and her family. They have a swimming pool, so my sister and I
+          <span class="fill-group">
+            <input type="text" class="inline-input w-xs" data-q="m25" aria-label="m25" />
+            <span class="hint-tag">(go)</span>
+          </span>
+          swimming all afternoon.
+        </p>
+        <p style="margin-bottom:0;">Tell me about your weekend!<br /><strong>Maya</strong></p>
+      </div>
+
+      <h3>2 Simple past yes/no questions</h3>
+      <div class="rule-callout">
+        <ul>
+          <li>Use <strong>did + base form</strong> in questions. The form doesn't change: <strong>Did you have</strong> fun yesterday? (<em>Not:</em> Did you had fun yesterday?)</li>
+        </ul>
+      </div>
+
+      <p class="muted">Complete the conversation. Use the simple past form of the verbs in parentheses.</p>
+
+      <div class="conv-line">
+        <strong>A:</strong> <strong>Did</strong> you <strong>enjoy</strong> <span class="hint-tag">(enjoy)</span> your vacation?
+      </div>
+      <div class="conv-line">
+        <strong>B:</strong> Yes, I <strong>did</strong>. My brother and I
+        <span class="fill-group">
+          <input type="text" class="inline-input w-xs" data-q="c1" aria-label="c1" />
+          <span class="hint-tag">(have)</span>
+        </span>
+        a great time.
+      </div>
+      <div class="conv-line">
+        <strong>A:</strong>
+        <span class="fill-group">
+          <span class="fixed-part">Did you</span>
+          <input type="text" class="inline-input w-xs" data-q="c2" aria-label="c2" />
+          <span class="hint-tag">(make)</span>
+        </span>
+        any videos?
+      </div>
+      <div class="conv-line">
+        <strong>B:</strong> No, we <strong>didn't</strong>. But we
+        <span class="fill-group">
+          <input type="text" class="inline-input w-xs" data-q="c3" aria-label="c3" />
+          <span class="hint-tag">(take)</span>
+        </span>
+        a lot of pictures.
+      </div>
+      <div class="conv-line">
+        <strong>A:</strong> That's good.
+        <span class="fill-group">
+          <span class="fixed-part">Did you</span>
+          <input type="text" class="inline-input w-xs" data-q="c4" aria-label="c4" />
+          <span class="hint-tag">(see)</span>
+        </span>
+        a lot of interesting things?
+      </div>
+      <div class="conv-line">
+        <strong>B:</strong> Yes, we <strong>did</strong>. And we
+        <span class="fill-group">
+          <input type="text" class="inline-input w-xs" data-q="c5" aria-label="c5" />
+          <span class="hint-tag">(eat)</span>
+        </span>
+        a lot of new foods. How about you?
+        <span class="fill-group">
+          <span class="fixed-part">Did you</span>
+          <input type="text" class="inline-input w-xs" data-q="c6" aria-label="c6" />
+          <span class="hint-tag">(have)</span>
+        </span>
+        a good summer?
+      </div>
+      <div class="conv-line">
+        <strong>A:</strong> Well, I
+        <span class="fill-group">
+          <span class="fixed-part">didn't</span>
+          <input type="text" class="inline-input w-xs" data-q="c7" aria-label="c7" />
+          <span class="hint-tag">(not go)</span>
+        </span>
+        anywhere, but I
+        <span class="fill-group">
+          <input type="text" class="inline-input w-xs" data-q="c8" aria-label="c8" />
+          <span class="hint-tag">(read)</span>
+        </span>
+        a lot of good books and
+        <span class="fill-group">
+          <input type="text" class="inline-input w-xs" data-q="c9" aria-label="c9" />
+          <span class="hint-tag">(see)</span>
+        </span>
+        some great movies.
+      </div>
+
+      <h3>Reply to Maya (At least 25 words)</h3>
+      <p class="muted">
+        Answer Maya's "Tell me about your weekend!" in at least <strong>25 words</strong>. Include at least one negative with <strong>didn't</strong> and one question with <strong>Did</strong>.
+      </p>
+      <textarea id="replyText" class="reply-box" rows="4" placeholder="Hi Maya! Last weekend, I visited my cousins and ate pupusas. I didn't go to the movies, and I watched TV at home. Did you go to the beach on your
